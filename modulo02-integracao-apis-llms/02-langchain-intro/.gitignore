@@ -1,0 +1,25 @@
+node_modules/
+.env*
+!.env.example
+neo4j/
+
+# --- myapp (regras vindas de myapp/.gitignore) ---
+# node_modules/ e .env* acima já cobrem myapp/node_modules e myapp/.env
+# Saídas de build
+myapp/dist/
+myapp/index.cjs
+myapp/index.js
+myapp/index.d.ts
+# Yarn (mantém patches, plugins, releases, sdks e versions)
+myapp/.yarn/*
+!myapp/.yarn/patches
+!myapp/.yarn/plugins
+!myapp/.yarn/releases
+!myapp/.yarn/sdks
+!myapp/.yarn/versions
+# Caches
+.turbo
+.eslintcache
+.ipynb_checkpoints
+# LangGraph API
+.langgraph_api
