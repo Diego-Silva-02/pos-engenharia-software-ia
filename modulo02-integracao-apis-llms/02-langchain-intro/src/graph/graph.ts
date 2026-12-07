@@ -7,6 +7,8 @@ import {
 import { withLangGraph } from "@langchain/langgraph/zod";
 import { BaseMessage } from "langchain";
 import { z } from 'zod/v3';
+import { identifyIntent } from "./nodes/identifyIntentNode.ts";
+import { chatResponseNode } from "./nodes/chatResponseNode.ts";
 
 const GraphState = z.object({
     messages: withLangGraph(
@@ -23,14 +25,16 @@ export function buildGraph() {
     const workflow = new StateGraph({
         stateSchema: GraphState
     })
-    .addNode("identifyIntent", (state: GraphState) => {
-        return {
-            ...state,
-            output: 'test',
-        }
-    })
+    .addNode("identifyIntent", identifyIntent)
+    .addNode("chatResponse", chatResponseNode)
+    //     return {
+    //         ...state,
+    //         output: 'test',
+    //     }
+    // })
     .addEdge(START, "identifyIntent")
-    .addEdge("identifyIntent", END)
+    .addEdge("identifyIntent", "chatResponse")
+    .addEdge("chatResponse", END)
     ;
 
     
