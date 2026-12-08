@@ -32,17 +32,17 @@ test('command lower transforms messages into LOWERCASE', async () => {
     assert.equal(response.body, expected);
 });
 
-// test('command unknown transforms messages into UNKNOWN', async () => {
-//     const app = createServer();
-//     const msg = 'HEY THERE!';
-//     const expected = msg.toLowerCase();
+test('command unknown transforms messages into UNKNOWN', async () => {
+    const app = createServer();
+    const msg = 'HEY THERE!';
+    const expected = "Unknown command. Try 'make this message uppercase' or 'make this message lowercase'.";
 
-//     const response = await app.inject({
-//         method: 'POST',
-//         url: '/chat',
-//         body: { question: msg }
-//     });
+    const response = await app.inject({
+        method: 'POST',
+        url: '/chat',
+        body: { question: msg }
+    });
 
-//     assert.equal(response.statusCode, 200);
-//     assert.equal(response.body, expected);
-// });
+    assert.equal(response.statusCode, 200);
+    assert.equal(response.body, expected);
+});

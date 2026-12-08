@@ -11,6 +11,7 @@ import { identifyIntent } from "./nodes/identifyIntentNode.ts";
 import { chatResponseNode } from "./nodes/chatResponseNode.ts";
 import { upperCaseNode } from "./nodes/upperCaseNode.ts";
 import { lowerCaseNode } from "./nodes/lowerCaseNode.ts";
+import { fallbackNode } from "./nodes/fallbackNode.ts";
 
 const GraphState = z.object({
     messages: withLangGraph(
@@ -32,6 +33,7 @@ export function buildGraph() {
 
     .addNode("uppercase", upperCaseNode)
     .addNode("lowercase", lowerCaseNode)
+    .addNode("fallback", fallbackNode)
     //     return {
     //         ...state,
     //         output: 'test',
@@ -53,10 +55,12 @@ export function buildGraph() {
         {   // Se o comando for "uppercase", vá para o nó "uppercase", se for "lowercase", vá para o nó "lowercase", caso contrário, vá para o nó "fallback"
             "uppercase": "uppercase",
             "lowercase": "lowercase",
+            "fallback": "fallback",
         }
     )
     .addEdge("uppercase", "chatResponse")
     .addEdge("lowercase", "chatResponse")
+    .addEdge("fallback", "chatResponse")
     .addEdge("chatResponse", END)
     ;
 
