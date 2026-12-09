@@ -12,7 +12,7 @@ import { createCancellerNode } from './nodes/cancellerNode.ts';
 import { createIdentifyIntentNode} from "./nodes/identifyIntentNode.ts";
 import { createMessageGeneratorNode } from "./nodes/messageGeneratorNode.ts";
 
-import { z } from "zod/v3";
+import { z } from "zod/v4";
 import { OpenRouterService } from "../services/openRouterService.ts";
 import { AppointmentService } from "../services/appointmentService.ts";
 

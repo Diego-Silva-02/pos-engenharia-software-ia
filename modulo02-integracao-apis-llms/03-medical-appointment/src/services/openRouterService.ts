@@ -1,7 +1,7 @@
 import { ChatOpenAI } from "@langchain/openai";
 import { config, type ModelConfig } from "../config.ts";
 import { z } from "zod/v4";
-import { createAgent, providerStrategy } from "langchain";
+import { createAgent, HumanMessage, providerStrategy, SystemMessage } from "langchain";
 
 export class OpenRouterService {
     private config: ModelConfig;
@@ -36,11 +36,34 @@ export class OpenRouterService {
         schema: z.ZodType<T> // Aqui é um genérico (T) porque não tá pra saber qual schema vai vir (identify, generateMessage e afins)
     ) {
         // criando um agente dentro do langchain
-        const agent = createAgent({
-            model: this.llmClient,
-            // tools são os mcps
-            tools: [],
-            responseFormat: providerStrategy(schema)
-        })
+        try {
+            const agent = createAgent({
+                model: this.llmClient,
+                // tools são os mcps
+                tools: [],
+                responseFormat: providerStrategy(schema)
+            });
+    
+            const messages = [
+                new SystemMessage(systemPrompt),
+                new HumanMessage(userPrompt)
+            ];
+    
+            const data = await agent.invoke({ messages });
+            
+            return {
+                success: true,
+                data: data.structuredResponse
+            }
+        } catch (error) {
+            console.error('Error OpenRouterService', error);
+
+            return {
+                success: true,
+                error: error instanceof Error ? 
+                    error.message :
+                    String(error)
+            }
+        }
     }
 }
