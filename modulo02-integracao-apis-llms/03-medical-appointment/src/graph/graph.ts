@@ -13,6 +13,8 @@ import { createIdentifyIntentNode} from "./nodes/identifyIntentNode.ts";
 import { createMessageGeneratorNode } from "./nodes/messageGeneratorNode.ts";
 
 import { z } from "zod/v3";
+import { OpenRouterService } from "../services/openRouterService.ts";
+import { AppointmentService } from "../services/appointmentService.ts";
 
 const AppointmentStateAnnotation = z.object({
   messages: withLangGraph(
@@ -36,14 +38,18 @@ const AppointmentStateAnnotation = z.object({
 
 export type GraphState = z.infer<typeof AppointmentStateAnnotation>;
 
-export function buildAppointmentGraph() {
+export function buildAppointmentGraph(
+  llmClient: OpenRouterService,
+  appointmentService: AppointmentService
+) {
 
 
   // Build workflow graph
   const workflow = new StateGraph({
     stateSchema: AppointmentStateAnnotation,
   })
-    .addNode('identifyIntent', createIdentifyIntentNode())
+    // Primeiro se definem os nós do grafo, que são as etapas do fluxo de trabalho
+    .addNode('identifyIntent', createIdentifyIntentNode(llmClient))
     .addNode('schedule', createSchedulerNode())
     .addNode('cancel', createCancellerNode())
     .addNode('message', createMessageGeneratorNode())
@@ -52,6 +58,8 @@ export function buildAppointmentGraph() {
     .addEdge(START, 'identifyIntent')
 
     // Route based on intent
+    // Aqui se define a lógica de roteamento condicional com base na intenção identificada
+    // Onde se executam os nós de agendamento ou cancelamento, ou se envia uma mensagem de erro caso a intenção seja desconhecida
     .addConditionalEdges(
       'identifyIntent',
       (state: GraphState): string => {
