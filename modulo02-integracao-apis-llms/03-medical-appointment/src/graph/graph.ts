@@ -50,9 +50,9 @@ export function buildAppointmentGraph(
   })
     // Primeiro se definem os nós do grafo, que são as etapas do fluxo de trabalho
     .addNode('identifyIntent', createIdentifyIntentNode(llmClient))
-    .addNode('schedule', createSchedulerNode())
-    .addNode('cancel', createCancellerNode())
-    .addNode('message', createMessageGeneratorNode())
+    .addNode('schedule', createSchedulerNode(appointmentService))
+    .addNode('cancel', createCancellerNode(appointmentService))
+    .addNode('message', createMessageGeneratorNode(llmClient))
 
     // Flow
     .addEdge(START, 'identifyIntent')
