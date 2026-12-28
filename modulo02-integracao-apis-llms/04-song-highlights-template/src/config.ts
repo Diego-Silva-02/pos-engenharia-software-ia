@@ -30,7 +30,7 @@ export const config: ModelConfig = {
     // 'upstage/solar-pro-3:free',
     // se não funcionar, tente usar um dos modelos abaixo
     // 'google/gemma-4-31b-it',
-    'nvidia/nemotron-3-ultra-550b-a55b:free',
+    'nvidia/nemotron-3.5-super-vl:free',
     // 'particle-ai/particle-1',
     // 'gpt-oss-120b:free',
   ],
