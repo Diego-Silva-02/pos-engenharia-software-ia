@@ -3,11 +3,17 @@ import { OpenRouterService } from '../../services/openrouterService.ts';
 import type { GraphState } from '../graph.ts';
 import { ChatResponseSchema, getSystemPrompt, getUserPromptTemplate } from '../../prompts/v1/chatResponse.ts';
 import { AIMessage, HumanMessage } from 'langchain';
+import { PreferencesService } from '../../services/preferencesService.ts';
 
-export function createChatNode(llmClient: OpenRouterService) {
+export function createChatNode(
+  llmClient: OpenRouterService,
+  preferencesService: PreferencesService
+) {
   return async (state: GraphState, runtime?: Runtime): Promise<Partial<GraphState>> => {
-
-    const userContext = '';
+    // aqui vai pegar os dados já salvos do usuário na conversa
+    const userId = String(runtime?.context?.userId || state.userId || 'unknown');
+    // aqui vai pegar as preferências especificamente
+    const userContext = state.userContext ?? await preferencesService.getBasicInfo(userId);
     const systemPrompt = getSystemPrompt(userContext);
 
     // Determina quais as mensagens são do usuário e quais são da IA
