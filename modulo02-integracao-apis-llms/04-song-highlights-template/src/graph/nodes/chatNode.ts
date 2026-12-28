@@ -4,6 +4,7 @@ import type { GraphState } from '../graph.ts';
 import { ChatResponseSchema, getSystemPrompt, getUserPromptTemplate } from '../../prompts/v1/chatResponse.ts';
 import { AIMessage, HumanMessage } from 'langchain';
 import { PreferencesService } from '../../services/preferencesService.ts';
+import { config } from '../../config.ts';
 
 export function createChatNode(
   llmClient: OpenRouterService,
@@ -45,12 +46,19 @@ export function createChatNode(
 
     const response = result.data;
 
+    // Calculate if summarization is needed based on total message count
+    // After summarization, we keep 2 messages (1 user + 1 AI)
+    // So we trigger summarization when we have 6+ messages (3 exchanges)
+    // This gives: initial 2 + 4 new messages = 6 messages total
+    const totalMessages = state.messages.length;
+    const needsSummarization = totalMessages >= config.maxMessagesToSumary;
+
     return {
       messages: [
         new AIMessage(response.message)
       ],
       extractedPreferences: response.shouldSavePreferences ? response.preferences : undefined,
-      needsSummarization: false,
+      needsSummarization: needsSummarization,
     };
   };
 }

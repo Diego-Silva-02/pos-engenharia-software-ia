@@ -39,7 +39,7 @@ export function buildChatGraph(
     .addNode('savePreferences', createSavePreferencesNode(preferencesService))
     // este abaixo organiza o contexto para poder injeta-lo novamente e reutiliza-lo
     // muito útil para não ter um acúmulo de contexto gigante e assim gastar muitos tokens
-    .addNode('summarize', createSummarizationNode(llmClient))
+    .addNode('summarize', createSummarizationNode(llmClient, preferencesService))
 
     .addEdge(START, 'chat')
 
