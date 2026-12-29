@@ -48,10 +48,10 @@ export const config: ModelConfig = {
     // 'upstage/solar-pro-3:free',
     // se não funcionar, tente usar um dos modelos abaixo
     // 'google/gemma-4-31b-it',
-    // 'nvidia/nemotron-3.5-super-vl:free', // estava usando esse
+    'nvidia/nemotron-3.5-super-vl:free', // estava usando esse
     // 'particle-ai/particle-1',
     // 'gpt-oss-120b:free',
-    'qwen/qwen-2.5-7b-instruct',// unsafe!
+    // 'qwen/qwen-2.5-7b-instruct',// unsafe!
   ],
 
   guardrailsModel: 'openai/gpt-oss-safeguard-20b',
