@@ -71,25 +71,30 @@ export function buildSalesGraph(
 
     .addEdge(START, 'extractQuestion')
 
+    // repete o fluxo caso der erro
     .addConditionalEdges('extractQuestion', (state: GraphState) => {
       if (state.error) return END;
       return 'queryPlanner';
     })
 
+    // planeja e gera a query
     .addEdge('queryPlanner', 'cypherGenerator')
     .addEdge('cypherGenerator', 'cypherExecutor')
 
+    // se der problema na query, vai corrigir
     .addConditionalEdges('cypherExecutor', (state: GraphState) => {
       if (state.needsCorrection && (!state.correctionAttempts || state.correctionAttempts < 1)) {
         return 'cypherCorrection';
       }
 
+      // valida se possui multiplas questões
       if (state.isMultiStep && state.subQuestions && state.currentStep !== undefined) {
         if (state.currentStep < state.subQuestions.length) {
           return 'cypherGenerator';
         }
       }
 
+      // responde o cliente
       return 'analyticalResponse';
     })
 

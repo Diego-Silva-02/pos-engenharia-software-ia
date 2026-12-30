@@ -3,7 +3,8 @@ export const config = {
   httpReferer: '',
   xTitle: 'IA Devs - Sales Analytics Reporter',
   models: [
-    'nvidia/nemotron-3.5-super-vl:free',
+    // 'nvidia/nemotron-3.5-super-vl:free', // tentar usar este
+    'liquid/lfm-3-1.7b:free'
     // 'particle-ai/particle-1',
     // 'gpt-oss-120b:free',
     // 'qwen/qwen-2.5-7b-instruct',// unsafe!,
