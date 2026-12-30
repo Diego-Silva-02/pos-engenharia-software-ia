@@ -3,7 +3,10 @@ export const config = {
   httpReferer: '',
   xTitle: 'IA Devs - Sales Analytics Reporter',
   models: [
-    'arcee-ai/trinity-large-preview:free',
+    'nvidia/nemotron-3.5-super-vl:free',
+    // 'particle-ai/particle-1',
+    // 'gpt-oss-120b:free',
+    // 'qwen/qwen-2.5-7b-instruct',// unsafe!,
   ],
   provider: {
     sort: {

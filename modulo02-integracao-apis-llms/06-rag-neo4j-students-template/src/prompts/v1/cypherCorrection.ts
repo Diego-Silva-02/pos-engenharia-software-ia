@@ -1,4 +1,4 @@
-import { z } from 'zod/v3';
+import { z } from 'zod/v4';
 
 export const CypherCorrectionSchema = z.object({
   correctedQuery: z.string().describe('The corrected Neo4j Cypher query'),

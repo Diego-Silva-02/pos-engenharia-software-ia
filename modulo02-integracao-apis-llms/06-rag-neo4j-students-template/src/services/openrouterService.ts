@@ -1,7 +1,7 @@
 import { ChatOpenAI } from '@langchain/openai';
 import { config } from '../config.ts';
 import { SystemMessage, HumanMessage } from '@langchain/core/messages';
-import type { z } from 'zod/v3';
+import type { z } from 'zod/v4';
 import { createAgent, providerStrategy } from 'langchain';
 
 export type LLMResponse = {
@@ -36,7 +36,7 @@ export class OpenRouterService {
   async generateStructured<T>(
     userPrompt: string,
     systemPrompt: string,
-    schema: z.ZodSchema<T>,
+    schema: z.ZodType<T>,
   ) {
     try {
 

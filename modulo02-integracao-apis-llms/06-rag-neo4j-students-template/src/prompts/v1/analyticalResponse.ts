@@ -1,4 +1,4 @@
-import { z } from 'zod/v3';
+import { z } from 'zod/v4';
 
 export const AnalyticalResponseSchema = z.object({
   answer: z.string().describe('Complete analytical response in prose format'),

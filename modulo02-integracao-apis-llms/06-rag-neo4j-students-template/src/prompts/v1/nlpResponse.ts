@@ -1,4 +1,4 @@
-import { z } from 'zod/v3';
+import { z } from 'zod/v4';
 
 export const NlpResponseSchema = z.object({
   answerTemplate: z.string().describe('Human-readable response template with placeholders matching JSON keys'),

@@ -6,7 +6,7 @@ import {
 } from '@langchain/langgraph';
 import { withLangGraph } from "@langchain/langgraph/zod";
 
-import { z } from 'zod/v3';
+import { z } from 'zod/v4';
 import type { BaseMessage } from '@langchain/core/messages';
 
 import { Neo4jService } from '../services/neo4jService.ts';

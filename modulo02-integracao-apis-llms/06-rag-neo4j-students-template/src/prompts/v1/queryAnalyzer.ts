@@ -1,4 +1,4 @@
-import { z } from 'zod/v3';
+import { z } from 'zod/v4';
 
 export const QueryAnalysisSchema = z.object({
   complexity: z.enum(['simple', 'complex']).describe('Whether the query is simple or complex'),
