@@ -33,8 +33,7 @@ export function createQueryPlannerNode(llmClient: OpenRouterService) {
         console.log(`📊 Complex query - ${data.subQuestions.length} steps:${subQuestionsFormatted}`);
 
         return {
-          isMultiStep: false,
-          // isMultiStep: true, // TODO: Temporário para não ficar dando erro durante a implementação
+          isMultiStep: true,
           subQuestions: data.subQuestions,
           currentStep: 0,
           subQueries:[],
